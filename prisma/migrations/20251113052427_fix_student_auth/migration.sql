@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE "students" ALTER COLUMN "mobile" DROP NOT NULL,
+ALTER COLUMN "city" DROP NOT NULL,
+ALTER COLUMN "state" DROP NOT NULL,
+ALTER COLUMN "gender" DROP NOT NULL,
+ALTER COLUMN "is_email_verified" SET DEFAULT false,
+ALTER COLUMN "is_mobile_verified" SET DEFAULT false,
+ALTER COLUMN "created_at" SET DEFAULT CURRENT_TIMESTAMP;

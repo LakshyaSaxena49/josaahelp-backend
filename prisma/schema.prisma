@@ -1,0 +1,480 @@
+// This is your Prisma schema file,
+// converted from your structure_backup.sql file.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ## Models based on your SQL tables ##
+
+model AcademicProgram {
+  id           Int      @id @default(autoincrement())
+  programId    Int      @unique
+  programType  String   @map("program_type") @db.VarChar(200)
+  stream       String   @db.VarChar(200)
+  duration     Int
+  singleDual   String   @map("single_dual") @db.VarChar(200)
+  secondStream String   @map("second_stream") @db.VarChar(200)
+  altName      String   @unique @map("alt_name") @db.VarChar(200)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  // Relation: An academic program can be part of many rank entries
+  rankTable Rank[] @relation("ProgramRank")
+
+  @@map("academic_program") // Maps this model to the original table name
+}
+
+model Admin {
+  id           Int    @id @default(autoincrement())
+  name         String @db.VarChar(200)
+  email        String @unique @db.VarChar(200)
+  // 1. Use passwordHash, but map to your existing 'password' column
+  // 2. This is MUCH more secure
+  passwordHash String @map("password") @db.VarChar(200)
+
+  @@map("admin")
+}
+
+model Blog {
+  id           Int      @id @default(autoincrement())
+  title        String   @db.VarChar(500)
+  image        String?  @db.VarChar(500)
+  description  String   @db.Text
+  isActive     Boolean  @default(true) @map("is_active")
+  shouldInNews Boolean  @default(false) @map("should_in_news")
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("blogs")
+}
+
+// NOTE: This table is very wide and denormalized. It's represented here as-is.
+// This is the complete model for your prisma/schema.prisma file
+
+model CollegeTrend {
+  id                  Int     @id @default(autoincrement())
+  institute           String? @map("Institute") @db.VarChar(255)
+  academicProgramName String? @map("AcademicProgramName") @db.VarChar(255)
+  quota               String? @map("Quota") @db.VarChar(100)
+  seatType            String? @map("SeatType") @db.VarChar(60)
+  gender              String? @map("Gender") @db.VarChar(60)
+  examName            String  @default("MAINS") @map("exam_name") @db.VarChar(200)
+
+  // --- 2017 Ranks ---
+  y2017_R1_OR Int? @map("2017_R1_OR")
+  y2017_R1_CR Int? @map("2017_R1_CR")
+  y2017_R2_OR Int? @map("2017_R2_OR")
+  y2017_R2_CR Int? @map("2017_R2_CR")
+  y2017_R3_OR Int? @map("2017_R3_OR")
+  y2017_R3_CR Int? @map("2017_R3_CR")
+  y2017_R4_OR Int? @map("2017_R4_OR")
+  y2017_R4_CR Int? @map("2017_R4_CR")
+  y2017_R5_OR Int? @map("2017_R5_OR")
+  y2017_R5_CR Int? @map("2017_R5_CR")
+  y2017_R6_OR Int? @map("2017_R6_OR")
+  y2017_R6_CR Int? @map("2017_R6_CR")
+  y2017_R7_OR Int? @map("2017_R7_OR")
+  y2017_R7_CR Int? @map("2017_R7_CR")
+
+  // --- 2018 Ranks ---
+  y2018_R1_OR Int? @map("2018_R1_OR")
+  y2018_R1_CR Int? @map("2018_R1_CR")
+  y2018_R2_OR Int? @map("2018_R2_OR")
+  y2018_R2_CR Int? @map("2018_R2_CR")
+  y2018_R3_OR Int? @map("2018_R3_OR")
+  y2018_R3_CR Int? @map("2018_R3_CR")
+  y2018_R4_OR Int? @map("2018_R4_OR")
+  y2018_R4_CR Int? @map("2018_R4_CR")
+  y2018_R5_OR Int? @map("2018_R5_OR")
+  y2018_R5_CR Int? @map("2018_R5_CR")
+  y2018_R6_OR Int? @map("2018_R6_OR")
+  y2018_R6_CR Int? @map("2018_R6_CR")
+  y2018_R7_OR Int? @map("2018_R7_OR")
+  y2018_R7_CR Int? @map("2018_R7_CR")
+
+  // --- 2019 Ranks ---
+  y2019_R1_OR Int? @map("2019_R1_OR")
+  y2019_R1_CR Int? @map("2019_R1_CR")
+  y2019_R2_OR Int? @map("2019_R2_OR")
+  y2019_R2_CR Int? @map("2019_R2_CR")
+  y2019_R3_OR Int? @map("2019_R3_OR")
+  y2019_R3_CR Int? @map("2019_R3_CR")
+  y2019_R4_OR Int? @map("2019_R4_OR")
+  y2019_R4_CR Int? @map("2019_R4_CR")
+  y2019_R5_OR Int? @map("2019_R5_OR")
+  y2019_R5_CR Int? @map("2019_R5_CR")
+  y2019_R6_OR Int? @map("2019_R6_OR")
+  y2019_R6_CR Int? @map("2019_R6_CR")
+  y2019_R7_OR Int? @map("2019_R7_OR")
+  y2019_R7_CR Int? @map("2019_R7_CR")
+
+  // --- 2020 Ranks ---
+  y2020_R1_OR Int? @map("2020_R1_OR")
+  y2020_R1_CR Int? @map("2020_R1_CR")
+  y2020_R2_OR Int? @map("2020_R2_OR")
+  y2020_R2_CR Int? @map("2020_R2_CR")
+  y2020_R3_OR Int? @map("2020_R3_OR")
+  y2020_R3_CR Int? @map("2020_R3_CR")
+  y2020_R4_OR Int? @map("2020_R4_OR")
+  y2020_R4_CR Int? @map("2020_R4_CR")
+  y2020_R5_OR Int? @map("2020_R5_OR")
+  y2020_R5_CR Int? @map("2020_R5_CR")
+  y2020_R6_OR Int? @map("2020_R6_OR")
+  y2020_R6_CR Int? @map("2020_R6_CR")
+
+  // --- 2021 Ranks ---
+  y2021_R1_OR Int? @map("2021_R1_OR")
+  y2021_R1_CR Int? @map("2021_R1_CR")
+  y2021_R2_OR Int? @map("2021_R2_OR")
+  y2021_R2_CR Int? @map("2021_R2_CR")
+  y2021_R3_OR Int? @map("2021_R3_OR")
+  y2021_R3_CR Int? @map("2021_R3_CR")
+  y2021_R4_OR Int? @map("2021_R4_OR")
+  y2021_R4_CR Int? @map("2021_R4_CR")
+  y2021_R5_OR Int? @map("2021_R5_OR")
+  y2021_R5_CR Int? @map("2021_R5_CR")
+  y2021_R6_OR Int? @map("2021_R6_OR")
+  y2021_R6_CR Int? @map("2021_R6_CR")
+
+  // --- 2022 Ranks ---
+  y2022_R1_OR    Int? @map("2022_R1_OR")
+  y2022_R1_CR    Int? @map("2022_R1_CR")
+  y2022_R2_OR    Int? @map("2022_R2_OR")
+  y2022_R2_CR    Int? @map("2022_R2_CR")
+  y2022_R3_OR    Int? @map("2022_R3_OR")
+  y2022_R3_CR    Int? @map("2022_R3_CR")
+  y2022_R4_OR    Int? @map("2022_R4_OR")
+  y2022_R4_CR    Int? @map("2022_R4_CR")
+  y2022_R5_OR    Int? @map("2022_R5_OR")
+  y2022_R5_CR    Int? @map("2022_R5_CR")
+  y2022_R6_OR    Int? @map("2022_R6_OR")
+  y2022_R6_CR    Int? @map("2022_R6_CR")
+  y2022_CSAB1_OR Int? @map("2022_CSAB1_OR")
+  y2022_CSAB1_CR Int? @map("2022_CSAB1_CR")
+  y2022_CSAB2_OR Int? @map("2022_CSAB2_OR")
+  y2022_CSAB2_CR Int? @map("2022_CSAB2_CR")
+
+  // --- 2023 Ranks ---
+  y2023_R1_OR    Int? @map("2023_R1_OR")
+  y2023_R1_CR    Int? @map("2023_R1_CR")
+  y2023_R2_OR    Int? @map("2023_R2_OR")
+  y2023_R2_CR    Int? @map("2023_R2_CR")
+  y2023_R3_OR    Int? @map("2023_R3_OR")
+  y2023_R3_CR    Int? @map("2023_R3_CR")
+  y2023_R4_OR    Int? @map("2023_R4_OR")
+  y2023_R4_CR    Int? @map("2023_R4_CR")
+  y2023_R5_OR    Int? @map("2023_R5_OR")
+  y2023_R5_CR    Int? @map("2023_R5_CR")
+  y2023_R6_OR    Int? @map("2023_R6_OR")
+  y2023_R6_CR    Int? @map("2023_R6_CR")
+  y2023_CSAB1_OR Int? @map("2023_CSAB1_OR")
+  y2023_CSAB1_CR Int? @map("2023_CSAB1_CR")
+  y2023_CSAB2_OR Int? @map("2023_CSAB2_OR")
+  y2023_CSAB2_CR Int? @map("2023_CSAB2_CR")
+
+  // --- 2024 Ranks ---
+  y2024_R1_OR    Int? @map("2024_R1_OR")
+  y2024_R1_CR    Int? @map("2024_R1_CR")
+  y2024_R2_OR    Int? @map("2024_R2_OR")
+  y2024_R2_CR    Int? @map("2024_R2_CR")
+  y2024_R3_OR    Int? @map("2024_R3_OR")
+  y2024_R3_CR    Int? @map("2024_R3_CR")
+  y2024_R4_OR    Int? @map("2024_R4_OR")
+  y2024_R4_CR    Int? @map("2024_R4_CR")
+  y2024_R5_OR    Int? @map("2024_R5_OR")
+  y2024_R5_CR    Int? @map("2024_R5_CR")
+  y2024_CSAB1_OR Int? @map("2024_CSAB1_OR")
+  y2024_CSAB1_CR Int? @map("2024_CSAB1_CR")
+  y2024_CSAB2_OR Int? @map("2024_CSAB2_OR")
+  y2024_CSAB2_CR Int? @map("2024_CSAB2_CR")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([examName, institute, academicProgramName, quota, seatType, gender])
+  @@map("college_trends")
+}
+
+model Exam {
+  id        Int          @id @default(autoincrement())
+  examName  String       @map("exam_name") @db.VarChar(200)
+  year      Int
+  required  RequiredType @default(PERCENTILE)
+  active    Boolean      @default(true)
+  editCount Int          @default(2) @map("edit_count")
+  createdAt DateTime     @default(now()) @map("created_at")
+  rankType  RankType?    @map("rank_type")
+
+  // Relation: An exam can have many scores
+  scores    Score[]
+  mockForms MockForm[]
+
+  @@map("exams")
+}
+
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  feedback  String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relation: Feedback is given by a Student
+  student Student @relation(fields: [userId], references: [id])
+
+  @@map("feedback")
+}
+
+model ForgetPassword {
+  id            Int       @id @default(autoincrement())
+  email         String    @db.VarChar(200)
+  hashedOtp     String    @db.Text
+  isOtpVerified Boolean   @default(false) @map("is_otp_verified")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  expiredAt     DateTime? @map("expired_at")
+
+  @@map("forget_password")
+}
+
+model Gender {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relation: A gender can apply to many rank entries
+  rankTable Rank[]
+
+  @@map("gender")
+}
+
+model Institute {
+  id                            Int      @id @default(autoincrement())
+  instituteId                   Int      @unique // your institute id from sheet (like 76, 50)
+  name                          String   @db.VarChar(200)
+  type                          String   @db.VarChar(200)
+  state                         String   @db.VarChar(200)
+  city                          String   @db.VarChar(200)
+  region                        String   @db.VarChar(200)
+  boysHostelNumber              Int      @map("boys_hostal_number")
+  girlsHostelNumber             Int      @map("girls_hostal_number")
+  fee                           Float
+  nearestAirport                String   @map("nearest_airport") @db.VarChar(200)
+  nearestAirportDistance        Int      @map("nearest_airport_distance")
+  nearestRailwayStation         String   @map("nearest_railway_station") @db.VarChar(200)
+  nearestRailwayStationDistance Int      @map("nearest_railway_station_distance")
+  nearestBusStation             String   @map("nearest_bus_station") @db.VarChar(200)
+  nearestBusStationDistance     Int      @map("nearest_bus_station_distance")
+  nirfRank                      Int      @map("nirf_rank")
+  estYear                       Int      @map("est_year")
+  createdAt                     DateTime @default(now()) @map("created_at")
+
+  // Relation: An institute can have many rank entries
+  rankTable Rank[]
+
+  @@map("institute")
+}
+
+model MockForm {
+  studentId Int       @map("student_id")
+  examId    Int       @map("exam_id")
+  jsonText  String    @map("json_text") @db.Text
+  updatedAt DateTime? @default(now()) @updatedAt @map("updated_at")
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id])
+  exam    Exam    @relation(fields: [examId], references: [id]) // Assuming Exam relation
+
+  @@id([studentId, examId]) // Composite key of student and exam
+  @@map("mock_forms")
+}
+
+model News {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(200)
+  link      String   @db.VarChar(500)
+  tag       String   @db.VarChar(200)
+  isActive  Boolean  @map("is_active")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("news")
+}
+
+model Otp {
+  id        Int      @id @default(autoincrement())
+  channel   String // 'email' | 'sms'
+  recipient String
+  hashedOtp String
+  purpose   String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  consumed  Boolean  @default(false)
+
+  @@index([recipient, purpose])
+}
+
+model Quota {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  description String   @db.VarChar(200)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  // Relation: A quota can be part of many rank entries
+  rankTable Rank[]
+
+  @@map("quota")
+}
+
+model Rank {
+  id                Int      @id @default(autoincrement())
+  instituteId       Int      @map("institute_id")
+  academicProgramId Int      @map("acadmic_program_id")
+  quotaId           Int      @map("quota_id")
+  seatTypeId        Int      @map("seat_type_id")
+  genderId          Int      @map("gender_id")
+  year              Int
+  round             Int
+  examName          String   @map("exam_name") @db.VarChar(200)
+  openingRank       Int      @map("opening_rank")
+  closingRank       Int      @map("closing_rank")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  institute       Institute       @relation(fields: [instituteId], references: [id])
+  academicProgram AcademicProgram @relation("ProgramRank", fields: [academicProgramId], references: [id])
+  quota           Quota           @relation(fields: [quotaId], references: [id])
+  seatType        SeatType        @relation(fields: [seatTypeId], references: [id])
+  gender          Gender          @relation(fields: [genderId], references: [id])
+
+  @@map("rank_table")
+
+  // 🔥 Core index for Rank Table filtering
+  @@index([examName, year, round])
+
+  // 🔥 Predictor filters (category/gender/seat etc.)
+  @@index([examName, year, round, quotaId, seatTypeId, genderId])
+
+  // 🔥 Helps predictor range/sort by closing rank
+  @@index([examName, year, round, closingRank])
+
+  // 🔥 Helps rank table sort by opening rank after filtering
+  @@index([examName, year, round, openingRank])
+
+  // Optional: if you filter by institute/program often
+  @@index([instituteId])
+  @@index([academicProgramId])
+}
+
+
+model Score {
+  id         Int      @id @default(autoincrement())
+  studentId  Int      @map("student_id")
+  examId     Int      @map("exam_id")
+  percentile String?  @db.VarChar(200)
+  rank       String?  @db.VarChar(200)
+  rollNumber String?  @map("roll_number") @db.VarChar(200)
+  editCount  Int      @default(1) @map("edit_count")
+  createdAt  DateTime @map("created_at")
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id])
+  exam    Exam    @relation(fields: [examId], references: [id])
+
+  @@unique([studentId, examId], name: "student_exam_unique")
+  @@map("scores")
+}
+
+model SeatType {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  description String   @db.VarChar(200)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  // Relation: A seat type can be part of many rank entries
+  rankTable Rank[]
+
+  // Opposite relation for Student.seatTypeRelation
+  students Student[]
+
+  @@map("seat_type")
+}
+
+model SiteAccess {
+  id        Int      @id @default(autoincrement())
+  ipAddress String   @map("ip_address") @db.VarChar(200)
+  createAt  DateTime @default(now()) @map("create_at")
+
+  @@map("site_access")
+}
+
+model Student {
+  id           Int    @id @default(autoincrement())
+  name         String @db.VarChar(200)
+  email        String @unique @db.VarChar(200)
+  // 1. Use passwordHash, maps to your 'password' column
+  passwordHash String @map("password") @db.VarChar(200)
+
+  // 2. All these fields are now OPTIONAL for registration
+  mobile   String? @db.VarChar(20)
+  city     String? @db.VarChar(200)
+  state    String? @db.VarChar(200)
+  gender   String? @db.VarChar(200)
+  seatType Int?    @map("seat_type")
+
+  // 3. These fields now have DEFAULTS, which is critical
+  isEmailVerified  Boolean  @default(false) @map("is_email_verified")
+  isMobileVerified Boolean  @default(false) @map("is_mobile_verified")
+  isActive         Boolean  @default(true) @map("is_active")
+  knowFrom         String   @default("Other") @map("know_from") @db.VarChar(200)
+  lastLogin        DateTime @default(now()) @map("last_login")
+  createdAt        DateTime @default(now()) @map("created_at") // 4. Added default
+
+  // Relations
+  scores           Score[]
+  feedbacks        Feedback[]
+  logs             UserLog[]
+  seatTypeRelation SeatType?  @relation(fields: [seatType], references: [id])
+  mockForms        MockForm[]
+  fcmToken         String?    @map("fcm_token") @db.VarChar(500)
+
+  @@map("students")
+}
+
+model UserLog {
+  id        Int      @id @default(autoincrement())
+  studentId Int      @map("student_id")
+  ipAddress String   @map("ip_address") @db.VarChar(200)
+  activity  String   @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relation: A log entry belongs to a Student
+  student Student @relation(fields: [studentId], references: [id])
+
+  @@map("user_logs")
+}
+
+model WhatsappOtp {
+  id            Int      @id @default(autoincrement())
+  mobile        String   @db.VarChar(200)
+  otp           String   @db.VarChar(6)
+  isOtpVerified Boolean  @default(false) @map("is_otp_verified")
+  createdAt     DateTime @default(now()) @map("created_at")
+  expiredAt     DateTime @map("expired_at")
+
+  @@map("whatsapp_otps")
+}
+
+// ## Enums based on your SQL enums ##
+
+enum RequiredType {
+  PERCENTILE
+  RANK
+}
+
+enum RankType {
+  CRL
+  Category
+}
